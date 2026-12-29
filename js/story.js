@@ -72,17 +72,17 @@
   /* --- live hours: today row + open-now badge --- */
   /* Hours per public listings (consensus, 2026): Thu 11-14, Fri/Sat 11-19, Sun 11-14 */
   var HOURS = { 0: [11, 14], 4: [11, 14], 5: [11, 19], 6: [11, 19] };
-  var now = new Date(), day = now.getDay(), hr = now.getHours() + now.getMinutes() / 60;
+  var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Indiana/Indianapolis' })), day = now.getDay(), hr = now.getHours() + now.getMinutes() / 60;
   var row = document.querySelector('.hours tr[data-day="' + day + '"]');
   if (row) row.classList.add('today');
   var badge = document.getElementById('openbadge');
   if (badge) {
     var span = HOURS[day];
     if (span && hr >= span[0] && hr < span[1]) {
-      badge.textContent = 'Open now — until ' + (span[1] > 12 ? span[1] - 12 + ' PM' : span[1] + ' AM') + ' today';
+      badge.textContent = 'Usually open until ' + (span[1] > 12 ? span[1] - 12 + ' PM' : span[1] + ' AM') + ' today. Call to be sure.';
       badge.className = 'open-badge yes';
     } else {
-      badge.textContent = 'Closed right now — see the week below';
+      badge.textContent = 'Usually closed at this time. See the week below.';
       badge.className = 'open-badge no';
     }
   }
